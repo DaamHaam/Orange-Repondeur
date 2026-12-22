@@ -27,6 +27,19 @@ Décidé le 2026-12-22 après l'essai en parallèle du 15 au 22/12.
 - Supprimer la copie de test et le workflow n8n « RESET COMPTEUR » quand ils ne servent plus.
 - Clés Supabase : l'application utilise encore l'ancienne clé publique (« legacy anon »), que Supabase retire début 2027 ; la remplacer par la nouvelle clé « publishable ».
 
+## Idées en réflexion (pas encore dans un plan)
+
+Décisions du 22/12/2026, à placer dans un plan plus tard.
+
+- **Mail au kiné** : réglages où l'on choisit qui l'on est (initiales et couleurs Vega, capture à fournir par Damien), son adresse mail, mail désactivé par défaut ; question-sondage « Souhaiteriez-vous être prévenu par une autre messagerie (Slack, Telegram…) ? ». Le mail contient, comme Telegram, le nom du patient s'il est connu et le texte du message. Un mail à chaque attribution (IA ou personne), au nouveau kiné seulement, rien à l'ancien.
+- **Messages récemment supprimés** : suppression « douce », message visible 24 h dans un onglet à part (aspect différent), texte seulement : l'audio est supprimé tout de suite.
+- **Messages d'un même numéro** : repère « 2 messages de ce numéro » sur les cartes, avec l'heure de chacun.
+- **Statistiques (page réservée à Damien)** : messages par jour et par semaine, heures d'appel, part vestibulaire et annulations, kinés demandés, délai de traitement (arrivée → suppression), graphiques lisibles. Garder durablement des données anonymes (date, type, kiné, heure de suppression) ; reprendre l'historique de la feuille n8n.
+- **Prochain rendez-vous ClicRDV sur une annulation** : export « rendez-vous » de ClicRDV sur 2 mois, importé régulièrement comme la liste des patients ; afficher « ClicRDV : prochain rendez-vous le … avec … ». Plus tard : interroger le serveur Node de Damien ; Doctolib à voir.
+- **« Se dit pressé »** : formulation neutre dans le résumé, sans pastille ni tri par urgence.
+- **Téléphonie** : étudier VoIP/softphone sur la ligne fixe Orange Pro (5-6 postes, 80-90 €/mois box + téléphone) et les standards en ligne (même numéro, SVI kiné/vestibulaire, casque sur ordinateur).
+- Mises de côté : messages « traités » (on garde la suppression), résumé du matin, personne de permanence.
+
 ## Tests à valider
 
 - **Production** : un nouveau message arrive une seule fois sur Telegram, sans « 🧪 TEST SCRIPT », et apparaît dans l'application avec nom, kiné, type, résumé et MP3 écoutable ; un message vide n'apparaît nulle part (vérification automatique le 23/12 à 8 h).
