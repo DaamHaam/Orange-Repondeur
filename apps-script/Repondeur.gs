@@ -227,7 +227,11 @@ function traiter(props, id, etat, rejeu) {
 /* ---------- Application (Supabase) ---------- */
 
 function mode() {
-  return cle('MODE') === 'prod' ? MODES.prod : MODES.test;
+  // Tolère « Prod », « PROD », espaces ou guillemets, et le nom de propriété en minuscules
+  const props = PropertiesService.getScriptProperties().getProperties();
+  const nom = Object.keys(props).find((k) => k.trim().toUpperCase() === 'MODE');
+  const valeur = nom ? String(props[nom]).replace(/["'«»\s]/g, '').toLowerCase() : '';
+  return valeur === 'prod' ? MODES.prod : MODES.test;
 }
 
 /** Appel à Supabase avec la clé secrète, rangée dans les propriétés du script (jamais dans le code). */
