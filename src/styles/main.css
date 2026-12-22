@@ -272,6 +272,7 @@ input:focus-visible,
 
 /* Bandeaux d'information au-dessus de la liste */
 .bandeaux { display: grid; gap: 0.35rem; margin-bottom: 0.45rem; }
+.bandeaux-info { margin-top: 0.45rem; }
 .bandeau {
   display: flex;
   align-items: center;

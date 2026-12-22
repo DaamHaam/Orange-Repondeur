@@ -526,9 +526,9 @@ const App = () => {
         </section>
       ) : (
         <>
-          <span className="app-version">v0.34</span>
+          <span className="app-version">v0.35</span>
           <main className="workspace">
-            <Bandeau />
+            <Bandeau type="test" />
             <FiltersBar
               filters={filters}
               onChange={handleFilterChange}
@@ -540,6 +540,7 @@ const App = () => {
               isSettingsOpen={isSettingsOpen}
               onToggleSettings={() => setIsSettingsOpen((previous) => !previous)}
             />
+            <Bandeau type="info" />
             <MessageList
               messages={filteredMessages}
               loading={loading}

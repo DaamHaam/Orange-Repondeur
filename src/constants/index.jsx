@@ -9,7 +9,7 @@ export const DONNEES_DE_TEST = MESSAGES_TABLE !== 'messages';
 
 // Bandeau d'information affiché au-dessus de la liste jusqu'au jour indiqué inclus (vide : aucun bandeau).
 export const BANDEAU = {
-  texte: 'Modification faite sur le serveur. Merci de m’informer en cas de comportement inhabituel.',
+  texte: 'Modification faite sur le serveur le 22/12. Merci de m’informer en cas de comportement inhabituel.',
   jusquau: '2027-01-05',
 };
 export const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh2eHZoZnBxeWhlZWxzZGN6eGNqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDY5MDMzODUsImV4cCI6MjA2MjQ3OTM4NX0.Vj_0bATftrwhphgkPM3ii0DO4rSYp26Wy7TK30ZXzTY';

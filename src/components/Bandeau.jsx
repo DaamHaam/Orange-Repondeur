@@ -17,9 +17,10 @@ const lireMasque = () => {
   }
 };
 
-const Bandeau = () => {
+const Bandeau = ({ type }) => {
   const [masque, setMasque] = useState(lireMasque);
-  const afficherInfo = estEncoreAffiche() && !masque;
+  const afficherTest = type === 'test' && DONNEES_DE_TEST;
+  const afficherInfo = type === 'info' && estEncoreAffiche() && !masque;
 
   const fermer = () => {
     setMasque(true);
@@ -30,11 +31,11 @@ const Bandeau = () => {
     }
   };
 
-  if (!DONNEES_DE_TEST && !afficherInfo) return null;
+  if (!afficherTest && !afficherInfo) return null;
 
   return (
-    <div className="bandeaux">
-      {DONNEES_DE_TEST ? (
+    <div className={`bandeaux bandeaux-${type}`}>
+      {afficherTest ? (
         <p className="bandeau bandeau-test" role="status">
           Version bêta : messages de la copie de test (script Google), pas les vrais messages.
         </p>
