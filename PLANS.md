@@ -24,6 +24,7 @@ Décidé le 2026-12-22 après l'essai en parallèle du 15 au 22/12.
 - Prévenir chaque kiné par mail quand un message lui est attribué (sans nom ni contenu), avec un réglage par kiné dans l'application.
 - Sécurité Supabase : les fonctions du compteur (`mailbox_increment`, `mailbox_reset`, `mailbox_reset_with_prev`) sont appelables sans connexion ; les réserver au compte du cabinet et au script une fois n8n coupé.
 - Supprimer la copie de test et le workflow n8n « RESET COMPTEUR » quand ils ne servent plus.
+- Clés Supabase : l'application utilise encore l'ancienne clé publique (« legacy anon »), que Supabase retire début 2027 ; la remplacer par la nouvelle clé « publishable ».
 
 ## Tests à valider
 

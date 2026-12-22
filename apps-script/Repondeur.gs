@@ -236,7 +236,7 @@ function publier(props, id, etat, audio, rejeu) {
   if (!etat.c) {
     // Chaque appel remplit la messagerie Orange, même un message écarté
     const res = supabase('/rest/v1/rpc/mailbox_increment', {
-      method: 'post', contentType: 'application/json', headers: { Prefer: 'params=single-object' },
+      method: 'post', contentType: 'application/json',
       payload: JSON.stringify({ p_key: m.compteur, p_step: 1 }),
     });
     etat.c = 1;
