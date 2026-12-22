@@ -62,6 +62,9 @@ jobs:
       - name: Build (beta)
         env:
           VITE_BASE: /${{ env.REPO_SLUG }}/beta/
+          # La bêta lit la copie de test alimentée par le script Google de test
+          VITE_MESSAGES_TABLE: messages_test
+          VITE_MAILBOX_KEY: orange_voicemail_test
         run: npm run build
 
       # Déploie UNIQUEMENT dist/ dans beta/
