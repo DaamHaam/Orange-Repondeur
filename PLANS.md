@@ -31,13 +31,14 @@ Décidé le 2026-12-22 après l'essai en parallèle du 15 au 22/12.
 
 Décisions du 22/12/2026, à placer dans un plan plus tard.
 
-- **Mail au kiné** : réglages où l'on choisit qui l'on est (initiales et couleurs Vega, capture à fournir par Damien), son adresse mail, mail désactivé par défaut ; question-sondage « Souhaiteriez-vous être prévenu par une autre messagerie (Slack, Telegram…) ? ». Le mail contient, comme Telegram, le nom du patient s'il est connu et le texte du message. Un mail à chaque attribution (IA ou personne), au nouveau kiné seulement, rien à l'ancien.
+- **Mail au kiné** : réglages où l'on choisit qui l'on est (initiales et couleurs Vega, capture à fournir par Damien), son adresse mail, mail désactivé par défaut ; question-sondage « Souhaiteriez-vous être prévenu par une autre messagerie (Slack, Telegram…) ? ». Le mail contient, comme Telegram, le nom du patient s'il est connu et le texte du message. Un mail à chaque attribution (IA ou personne), au nouveau kiné seulement, rien à l'ancien. Sous le champ mail, en petit et en gris : « Données de santé : utiliser une boîte professionnelle. »
 - **Messages récemment supprimés** : suppression « douce », message visible 24 h dans un onglet à part (aspect différent), texte seulement : l'audio est supprimé tout de suite.
 - **Messages d'un même numéro** : repère « 2 messages de ce numéro » sur les cartes, avec l'heure de chacun.
 - **Statistiques (page réservée à Damien)** : messages par jour et par semaine, heures d'appel, part vestibulaire et annulations, kinés demandés, délai de traitement (arrivée → suppression), graphiques lisibles. Garder durablement des données anonymes (date, type, kiné, heure de suppression) ; reprendre l'historique de la feuille n8n.
-- **Prochain rendez-vous ClicRDV sur une annulation** : export « rendez-vous » de ClicRDV sur 2 mois, importé régulièrement comme la liste des patients ; afficher « ClicRDV : prochain rendez-vous le … avec … ». Plus tard : interroger le serveur Node de Damien ; Doctolib à voir.
+- **Prochain rendez-vous ClicRDV** : export « rendez-vous » de ClicRDV sur 2 mois (manuel chaque semaine, puis quotidien par l'agent Node de Damien), importé comme la liste des patients ; afficher « ClicRDV : prochain rendez-vous le … avec … », en précisant la date de l'export pour éviter les malentendus (annulation ou nouveau rendez-vous pas encore exporté). Doctolib : Damien n'est pas administrateur ; voir avec le collègue administrateur, et l'« export programmé » de Doctolib.
+- **Bêta « miroir 24 h »** : chaque message publié aussi dans la copie de test, effacée au bout de 24 h, pour essayer les nouveautés (prochain rendez-vous…) sur de vrais messages sans toucher la production.
 - **« Se dit pressé »** : formulation neutre dans le résumé, sans pastille ni tri par urgence.
-- **Téléphonie** : étudier VoIP/softphone sur la ligne fixe Orange Pro (5-6 postes, 80-90 €/mois box + téléphone) et les standards en ligne (même numéro, SVI kiné/vestibulaire, casque sur ordinateur).
+- **Téléphonie** : piste principale pour Damien, un combiné sans fil compatible avec la base actuelle, avec Bluetooth ou prise casque (mains libres, numéro du cabinet). Demander à Orange Pro si la ligne (fibre, offre Pro) peut servir en VoIP sur ordinateur. Standard en ligne (même numéro, menu vocal, agents IA) : à étudier plus tard pour tout le cabinet.
 - Mises de côté : messages « traités » (on garde la suppression), résumé du matin, personne de permanence.
 
 ## Tests à valider
