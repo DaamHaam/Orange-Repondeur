@@ -7,7 +7,7 @@ Source unique des règles pour Codex et Claude Code (`CLAUDE.md` contient seulem
 - **Branche de travail** : `Next` (pas de `dev`). Un push sur `Next` déploie la bêta dans `/beta` ; `main` contient la version validée et ne reçoit `Next` que sur demande explicite.
 - **Publication** : push sur `main` → production à la racine de GitHub Pages ; push sur `Next` → bêta.
 - **Tags de version** : aucun tag `vX.Y.Z` automatique.
-- **Particularités** : base Supabase de production ; workflow n8n `OR V2 PROD` (méthode de modification plus bas).
+- **Particularités** : base Supabase de production ; depuis le 22/12/2026 les messages sont traités par le script Google `apps-script/` (`MODE=prod`) ; le workflow n8n `OR V2 PROD` est dépublié et gardé pour retour arrière (méthode de modification plus bas).
 
 ## Projet et commandes
 
@@ -32,6 +32,7 @@ Application web interne de consultation et de gestion des messages du répondeur
 - `apps-script/` : script Google Apps Script qui traite les mails du répondeur (voir son `README.md`) et app Mac d'import de la liste des patients.
 - `supabase/migrations/` et `supabase/retour-arriere/` : migrations appliquées et leurs retours arrière.
 - `.github/workflows/pages.yml` : build et déploiement GitHub Pages de la production, de la bêta et des previews. La bêta lit la copie de test (`messages_test`, compteur `orange_voicemail_test`).
+- `.github/workflows/veilleur.yml` : veilleur du script Google (état publié par `doGet`, adresse dans le secret `VEILLEUR_URL`) ; alerte Telegram et fiche GitHub « veilleur » s'il ne tourne plus.
 - `.github/workflows/cleanup-previews.yml` : ancien workflow de déploiement Pages conservé dans le dépôt ; vérifier son utilité avant toute modification.
 
 ## Invariants métier

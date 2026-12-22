@@ -1,6 +1,6 @@
 # Plans
 
-État : **Plan 1 en cours d'exécution** (remplacement de n8n par le script Google). Plan 2 en préparation.
+État : **Plan 1 basculé le 22/12/2026 à 19 h 45** (le script Google remplace n8n), à surveiller. Plan 2 en préparation.
 
 ## Plan 1 — Remplacer n8n par le script Google Apps Script
 
@@ -12,11 +12,12 @@ Décidé le 2026-12-22 après l'essai en parallèle du 15 au 22/12.
 - [x] Rejeu vers la copie de test des messages reçus depuis le 21/12, sans Telegram.
 - [x] Bêta (`/beta`) : lit la copie de test, bandeau « Version bêta : copie de test ».
 - [x] Bouton de remise à zéro : directement dans Supabase, plus par n8n (la notification Telegram « compteur réinitialisé » disparaît).
-- [x] Bandeau d'information (texte de Damien) au-dessus de la liste jusqu'au 05/01/2027, fermable.
-- [ ] Damien : créer une clé secrète Supabase et la coller dans le script de test (`SUPABASE_SECRET_KEY`).
-- [ ] Veilleur extérieur : Action GitHub à 8 h et 14 h, alerte Telegram et fiche GitHub si le script ne tourne plus ou a des erreurs.
-- [ ] Bascule : créer le script de production (clés, `MODE=prod`, `installer`), désactiver `OR V2 PROD` dans la même minute, fusionner `Next` dans `main` (bandeau, remise à zéro directe, version 0.34).
-- [ ] Après bascule : garder n8n arrêté mais intact quelques semaines, puis résilier le VPS.
+- [x] Bandeau d'information (texte de Damien, daté du 22/12) sous la barre des filtres jusqu'au 05/01/2027, fermable (v0.35).
+- [x] Clé secrète Supabase créée et collée dans le script (`SUPABASE_SECRET_KEY`) ; rejeu des 12 messages des 21-22/12 vers la bêta.
+- [x] Veilleur extérieur (`.github/workflows/veilleur.yml`) : toutes les heures jusqu'au 23/12 20 h, puis 8 h et 14 h ; alerte Telegram et fiche GitHub « veilleur ». Le script publie son état minimal en application web (`doGet`), adresse dans le secret `VEILLEUR_URL`.
+- [x] Bascule le 22/12 à 19 h 45 : le script existant est passé en production (`MODE=prod`), `OR V2 PROD` dépublié sur le VPS (sauvegarde de la base dans `~/Documents/SAUVEGARDES/n8n-VPS/` et `/root/sauvegardes/`), `Next` fusionné dans `main` (v0.35).
+- [ ] Recréer un script de test séparé (nouveau projet Apps Script, ses propres clés, sans `MODE`) pour les prochaines évolutions.
+- [ ] Après bascule : garder n8n arrêté mais intact quelques semaines (retour arrière : republier `OR V2 PROD`), puis résilier le VPS.
 
 ## Plan 2 — En préparation
 
@@ -28,7 +29,7 @@ Décidé le 2026-12-22 après l'essai en parallèle du 15 au 22/12.
 
 ## Tests à valider
 
-- **Bêta** (https://daamhaam.github.io/Orange-Repondeur/beta/) : les messages du 21 et du 22/12 apparaissent, avec nom, kiné, type, résumé ; l'écoute du MP3 marche ; la suppression retire le message ; le message vide de 9 h 39 le 21/12 n'apparaît pas.
-- **Bêta** : le compteur de test monte à chaque message ; le bouton de remise à zéro le remet à 0.
-- **Bêta** : le bandeau s'affiche au-dessus de la liste et se ferme d'un clic.
-- **Telegram** : un nouveau message arrive une fois avec « 🧪 TEST SCRIPT » (script) et une fois sans (n8n) ; un message vide n'arrive plus du script.
+- **Production** : un nouveau message arrive une seule fois sur Telegram, sans « 🧪 TEST SCRIPT », et apparaît dans l'application avec nom, kiné, type, résumé et MP3 écoutable ; un message vide n'apparaît nulle part (vérification automatique le 23/12 à 8 h).
+- **Production** : le compteur monte à chaque message ; « Marquer comme vidé » le remet à 0 (seulement après avoir vraiment vidé la messagerie Orange).
+- **Production** : le bandeau daté du 22/12 s'affiche sous la barre foncée et se ferme d'un clic.
+- **Bêta** : suppression d'un message et remise à zéro du compteur de test (non encore essayées).

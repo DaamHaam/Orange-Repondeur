@@ -4,7 +4,11 @@ Remplace `OR V2 PROD` (n8n) : lit Gmail (lecture seule), transcrit, résume, pub
 
 Deux projets Apps Script, un seul code :
 - **test** (propriété `MODE` absente) : écrit dans la copie de test (`messages_test`, compteur `orange_voicemail_test`, MP3 dans `audio-files/test/`), lue par la version bêta ; Telegram avec l'en-tête « 🧪 TEST SCRIPT » ; journal « Répondeur Orange - journal du script de test ».
-- **production** (`MODE` = `prod`) : vraie table, vrai compteur, sans en-tête ; journal « Répondeur Orange - journal ».
+- **production** (`MODE` = `prod`) : vraie table, vrai compteur, sans en-tête ; journal « Répondeur Orange - journal » (le script basculé le 22/12 garde son journal d'origine).
+
+Attention : avant de modifier les propriétés du script dans l'éditeur, recharger la page. Enregistrer depuis une page ouverte depuis longtemps remet les autres propriétés à leurs anciennes valeurs (heure du dernier passage, état des messages).
+
+Veilleur : `doGet` renvoie un état minimal (mode, minutes depuis le dernier passage, ratés d'affilée, déclencheur, clé Supabase présente), sans donnée de message. Après un `clasp push`, mettre à jour le déploiement web (`clasp update-deployment <id>`).
 - Sans `SUPABASE_SECRET_KEY`, rien n'est publié dans l'application (Telegram et journal seulement).
 - `CONFIG.REJOUER_DEPUIS` (test seulement) : republie une fois dans la copie de test les messages reçus depuis ce jour, sans Telegram.
 
