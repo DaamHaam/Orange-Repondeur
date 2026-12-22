@@ -84,6 +84,24 @@ function arreter() {
   ScriptApp.getProjectTriggers().forEach((t) => ScriptApp.deleteTrigger(t));
 }
 
+/**
+ * Pour le veilleur GitHub : état minimal du script, sans aucune donnée de message.
+ * Publié en application web (accès anonyme, exécutée par le propriétaire).
+ */
+function doGet() {
+  const props = PropertiesService.getScriptProperties();
+  const dernier = Number(props.getProperty('DERNIER_PASSAGE')) || 0;
+  const declencheurs = ScriptApp.getProjectTriggers().filter((t) => t.getHandlerFunction() === 'relever').length;
+  const etat = {
+    mode: mode().nom,
+    minutes_depuis_dernier_passage: dernier ? Math.round((Date.now() - dernier) / MINUTE) : null,
+    rates_d_affilee: Number(props.getProperty('PANNE')) || 0,
+    declencheur: declencheurs > 0,
+    supabase: !!cle('SUPABASE_SECRET_KEY'),
+  };
+  return ContentService.createTextOutput(JSON.stringify(etat)).setMimeType(ContentService.MimeType.JSON);
+}
+
 /* ---------- Relevé automatique ---------- */
 
 function relever() {

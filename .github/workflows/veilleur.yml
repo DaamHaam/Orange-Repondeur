@@ -1,0 +1,63 @@
+name: Veilleur du script Google
+
+# Vérifie que le script Apps Script du répondeur tourne et alerte Damien sur Telegram sinon.
+# Toutes les heures jusqu'au 23/12/2026 20 h (heure de Paris), puis à 8 h et 14 h.
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Vérifier le script
+        env:
+          URL: ${{ secrets.VEILLEUR_URL }}
+          TG_TOKEN: ${{ secrets.TG_CLAUDE_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          MANUEL: ${{ github.event_name == 'workflow_dispatch' }}
+        run: |
+          maintenant=$(TZ=Europe/Paris date +%Y%m%d%H)
+          heure=$(TZ=Europe/Paris date +%H)
+          if [ "$MANUEL" != "true" ] && [ "$maintenant" -ge 2026122320 ] && [ "$heure" != "08" ] && [ "$heure" != "14" ]; then
+            echo "Pas une heure de contrôle."; exit 0
+          fi
+          probleme=""
+          etat=""
+          for essai in 1 2 3; do
+            etat=$(curl -sL --max-time 60 "$URL") && echo "$etat" | jq -e . >/dev/null 2>&1 && break
+            etat=""; sleep 20
+          done
+          if [ -z "$etat" ]; then
+            probleme="le script ne répond pas"
+          else
+            echo "$etat"
+            age=$(echo "$etat" | jq -r '.minutes_depuis_dernier_passage // 9999')
+            rates=$(echo "$etat" | jq -r '.rates_d_affilee')
+            declencheur=$(echo "$etat" | jq -r '.declencheur')
+            # Passage chaque minute en semaine de 8 h à 20 h, toutes les 15 minutes sinon
+            [ "$declencheur" != "true" ] && probleme="le déclencheur automatique a disparu"
+            [ -z "$probleme" ] && [ "$age" -gt 45 ] && probleme="aucun passage depuis $age minutes"
+            [ -z "$probleme" ] && [ "$rates" -ge 3 ] && probleme="$rates relevés ratés d'affilée"
+          fi
+          if [ -z "$probleme" ]; then echo "Tout va bien."; exit 0; fi
+          texte="⚠️ Répondeur Orange : $probleme. Les messages ne sont peut-être plus traités. Vérifier le journal du script ou demander à Claude (fiche GitHub « Veilleur »)."
+          curl -s -o /dev/null "https://api.telegram.org/bot${TG_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TG_CHAT_ID}" --data-urlencode "text=${texte}"
+          if [ -z "$(gh issue list --label veilleur --state open --json number --jq '.[0].number')" ]; then
+            gh label create veilleur --color B60205 --force >/dev/null 2>&1 || true
+            gh issue create --label veilleur --title "Veilleur : $probleme" --body "Constat du $(TZ=Europe/Paris date '+%d/%m/%Y %H:%M') : $probleme.
+
+          État renvoyé : \`${etat:-aucune réponse}\`
+
+          À faire (Claude) : lire l'onglet « Erreurs » du journal du script et les exécutions Apps Script, rétablir le relevé, puis fermer cette fiche."
+          else
+            gh issue comment "$(gh issue list --label veilleur --state open --json number --jq '.[0].number')" --body "Toujours en panne le $(TZ=Europe/Paris date '+%d/%m/%Y %H:%M') : $probleme."
+          fi
+          exit 1
