@@ -2,6 +2,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import FiltersBar from './components/FiltersBar.jsx';
 import MessageList from './components/MessageList.jsx';
 import { supabase } from './services/supabaseClient.js';
+import Bandeau from './components/Bandeau.jsx';
+import { MAILBOX_KEY, MESSAGES_TABLE } from './constants/index.jsx';
 
 const defaultFilters = {
   kine: '',
@@ -169,7 +171,7 @@ const App = () => {
     }
 
     const { data, error: fetchError } = await supabase
-      .from('messages')
+      .from(MESSAGES_TABLE)
       .select('*')
       .order('date', { ascending: false });
 
@@ -203,7 +205,7 @@ const App = () => {
       const { data, error: meterError } = await supabase
         .from('app_mailbox_meter')
         .select('mailbox_key, provider, capacity, threshold, count, last_reset, updated_at')
-        .eq('mailbox_key', 'orange_voicemail')
+        .eq('mailbox_key', MAILBOX_KEY)
         .maybeSingle();
 
       if (meterError) {
@@ -242,7 +244,7 @@ const App = () => {
 
       try {
         const { data, error: metadataError } = await supabase
-          .from('messages')
+          .from(MESSAGES_TABLE)
           .select('id, prenom_kine, message_type');
 
         if (
@@ -283,7 +285,7 @@ const App = () => {
     const { data, error: meterError } = await supabase
       .from('app_mailbox_meter')
       .select('mailbox_key, provider, capacity, threshold, count, last_reset, updated_at')
-      .eq('mailbox_key', 'orange_voicemail')
+      .eq('mailbox_key', MAILBOX_KEY)
       .maybeSingle();
 
     if (meterError) {
@@ -302,17 +304,13 @@ const App = () => {
     setMailboxResetStatus(null);
 
     try {
-      const response = await fetch(
-        'https://n8n.srv801217.hstgr.cloud/webhook/reset-orange-counter',
-        {
-          method: 'POST',
-        },
-      );
+      // Remise à zéro directe dans Supabase (plus de passage par n8n)
+      const { error: resetError } = await supabase.rpc('mailbox_reset_with_prev', {
+        p_key: MAILBOX_KEY,
+      });
 
-      const payload = await response.json();
-
-      if (!response.ok || !payload?.ok) {
-        throw new Error(payload?.message || 'Réponse invalide du webhook');
+      if (resetError) {
+        throw new Error(resetError.message);
       }
 
       setMailboxResetStatus({ type: 'success', message: 'Remis à zéro.' });
@@ -384,7 +382,7 @@ const App = () => {
 
   const handleAssignKine = async (id, newKine) => {
     const { error: updateError } = await supabase
-      .from('messages')
+      .from(MESSAGES_TABLE)
       .update({ prenom_kine: newKine || null })
       .eq('id', id);
 
@@ -401,7 +399,7 @@ const App = () => {
 
   const handleUpdateType = async (id, newType) => {
     const { error: updateError } = await supabase
-      .from('messages')
+      .from(MESSAGES_TABLE)
       .update({ message_type: newType })
       .eq('id', id);
 
@@ -418,7 +416,7 @@ const App = () => {
 
   const handleDelete = async (message) => {
     const { id, audio_path: audioPath } = message;
-    const { error: dbError } = await supabase.from('messages').delete().eq('id', id);
+    const { error: dbError } = await supabase.from(MESSAGES_TABLE).delete().eq('id', id);
 
     if (dbError) {
       throw new Error(
@@ -506,7 +504,7 @@ const App = () => {
             </button>
             <span className="auth-access-note">Accès réservé à l’équipe du cabinet.</span>
             {authError ? <p className="auth-error">{authError}</p> : null}
-            <span className="auth-version">v0.33</span>
+            <span className="auth-version">v0.34</span>
           </div>
         </section>
       ) : !isAuthorizedUser ? (
@@ -528,8 +526,9 @@ const App = () => {
         </section>
       ) : (
         <>
-          <span className="app-version">v0.33</span>
+          <span className="app-version">v0.34</span>
           <main className="workspace">
+            <Bandeau />
             <FiltersBar
               filters={filters}
               onChange={handleFilterChange}

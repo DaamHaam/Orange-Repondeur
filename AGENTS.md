@@ -28,7 +28,10 @@ Application web interne de consultation et de gestion des messages du répondeur
 - `src/services/supabaseClient.js` : initialisation du client Supabase.
 - `src/constants/index.jsx` : constantes applicatives et configuration publique du client Supabase.
 - `src/styles/main.css` : styles globaux et thèmes de l'application.
-- `.github/workflows/pages.yml` : build et déploiement GitHub Pages de la production, de la bêta et des previews.
+- `src/components/Bandeau.jsx` : bandeau d'information au-dessus de la liste (texte et date de fin dans `src/constants/index.jsx`) et mention « copie de test » en bêta.
+- `apps-script/` : script Google Apps Script qui traite les mails du répondeur (voir son `README.md`) et app Mac d'import de la liste des patients.
+- `supabase/migrations/` et `supabase/retour-arriere/` : migrations appliquées et leurs retours arrière.
+- `.github/workflows/pages.yml` : build et déploiement GitHub Pages de la production, de la bêta et des previews. La bêta lit la copie de test (`messages_test`, compteur `orange_voicemail_test`).
 - `.github/workflows/cleanup-previews.yml` : ancien workflow de déploiement Pages conservé dans le dépôt ; vérifier son utilité avant toute modification.
 
 ## Invariants métier

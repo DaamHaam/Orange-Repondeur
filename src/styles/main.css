@@ -270,6 +270,38 @@ input:focus-visible,
   padding: 0.45rem 0 2rem;
 }
 
+/* Bandeaux d'information au-dessus de la liste */
+.bandeaux { display: grid; gap: 0.35rem; margin-bottom: 0.45rem; }
+.bandeau {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--line-strong);
+  border-left: 4px solid var(--signal);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0.86rem;
+}
+.bandeau-test { border-left-color: #c58a1c; background: #fff7e6; color: #5c4108; }
+.bandeau-fermer {
+  flex: none;
+  width: 1.8rem;
+  height: 1.8rem;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.bandeau-fermer:hover { background: var(--page); color: var(--ink); }
+.bandeau-fermer:focus-visible { outline: 3px solid var(--focus); }
+
 .settings-button {
   width: 2.65rem;
   height: 2.65rem;
